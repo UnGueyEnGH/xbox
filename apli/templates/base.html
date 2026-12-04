@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Xbox{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+<body>
+    <header class="navbar">
+        <a href="{% url 'inicio' %}" class="marca">Xbox</a>
+        <nav>
+            <a href="{% url 'historia' %}">Historia</a>
+            <a href="{% url 'xbox360' %}">Xbox 360</a>
+            <a href="{% url 'xboxone' %}">Xbox One</a>
+            <a href="{% url 'seriesx' %}">Series X</a>
+        </nav>
+    </header>
+
+    <main class="contenedor">
+        {% block contenido %}{% endblock %}
+    </main>
+
+    <footer class="pie">
+        <p>Resumen informativo de la historia de Xbox</p>
+    </footer>
+</body>
+</html>

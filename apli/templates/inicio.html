@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Inicio - Xbox{% endblock %}
+
+{% block contenido %}
+<section class="portada">
+    <h1>Historia de Xbox</h1>
+    <p>Un recorrido resumido por las consolas de Microsoft, desde la primera Xbox hasta la Series X.</p>
+</section>
+
+<section class="tarjetas">
+    <a href="{% url 'historia' %}" class="tarjeta">
+        <h2>Historia</h2>
+        <p>Origen de la marca y su llegada al mercado de consolas.</p>
+    </a>
+    <a href="{% url 'xbox360' %}" class="tarjeta">
+        <h2>Xbox 360</h2>
+        <p>La consola que consolidó Xbox Live y los juegos en línea.</p>
+    </a>
+    <a href="{% url 'xboxone' %}" class="tarjeta">
+        <h2>Xbox One</h2>
+        <p>Una consola orientada al entretenimiento completo en el salón.</p>
+    </a>
+    <a href="{% url 'seriesx' %}" class="tarjeta">
+        <h2>Series X</h2>
+        <p>La consola de nueva generación con 4K y altas velocidades.</p>
+    </a>
+</section>
+{% endblock %}
