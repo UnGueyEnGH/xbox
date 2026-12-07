@@ -4,12 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block titulo %}Xbox{% endblock %}</title>
+    <title>{% block titulo %}Xbox | Historia y Evolución{% endblock %}</title>
+    <meta name="description" content="Recorrido completo por la historia de Xbox: generaciones, hardware, servicios y los juegos que marcaron cada consola.">
     <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
 </head>
 <body>
     <header class="navbar">
-        <a href="{% url 'inicio' %}" class="marca">Xbox</a>
+        <a href="{% url 'inicio' %}" class="marca">
+            <span class="marca-icono" aria-hidden="true">🎮</span>
+            <span>Xbox</span>
+        </a>
         <nav>
             <a href="{% url 'historia' %}">Historia</a>
             <a href="{% url 'xbox360' %}">Xbox 360</a>
@@ -23,7 +27,10 @@
     </main>
 
     <footer class="pie">
-        <p>Resumen informativo de la historia de Xbox</p>
+        <div class="pie-contenido">
+            <p class="pie-titulo">Xbox · Dos décadas de entretenimiento interactivo</p>
+            <p class="pie-sub">Resumen informativo con fines educativos sobre la historia de las consolas Xbox de Microsoft</p>
+        </div>
     </footer>
 </body>
 </html>
