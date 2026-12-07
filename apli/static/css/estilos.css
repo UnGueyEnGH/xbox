@@ -1,106 +1,90 @@
-/* ========== Variables Cyberpunk Gaming ========== */
+/* =========================================================
+   ESTILO RENOVADO — GAMING / NEON AURORA
+   Se conservan todos los nombres de clases originales.
+   ========================================================= */
+
 :root {
-    --neon-verde: #19ff57;
-    --verde-xbox: #107c10;
-    --neon-cian: #00f0ff;
-    --neon-magenta: #ff007f;
-    --neon-morado: #9d4edd;
+    color-scheme: dark;
 
-    --negro-base: #040608;
-    --negro-panel: #0a0f14;
-    --negro-tarjeta: #101820;
+    /* Nueva paleta: índigo, violeta, coral y turquesa */
+    --neon-verde: #b8ff6a;
+    --verde-xbox: #79b83f;
+    --neon-cian: #55e6ff;
+    --neon-magenta: #ff6b9d;
+    --neon-morado: #a78bfa;
 
-    --texto-claro: #eaf7ee;
-    --texto-gris: #97b0a2;
+    --negro-base: #090b18;
+    --negro-panel: #11152a;
+    --negro-tarjeta: #191e38;
 
-    --borde-verde: rgba(25, 255, 87, 0.35);
-    --borde-cian: rgba(0, 240, 255, 0.38);
+    --texto-claro: #f4f2ff;
+    --texto-gris: #b3b8d1;
 
-    --grad-fondo: radial-gradient(circle at 15% 10%, rgba(25, 255, 87, 0.12), transparent 35%),
-                  radial-gradient(circle at 85% 20%, rgba(0, 240, 255, 0.12), transparent 38%),
-                  radial-gradient(circle at 50% 90%, rgba(255, 0, 127, 0.08), transparent 42%);
-    --grad-neon: linear-gradient(90deg, var(--neon-verde), var(--neon-cian), var(--neon-morado));
-    --grad-panel: linear-gradient(145deg, rgba(16, 24, 32, 0.94) 0%, rgba(7, 17, 12, 0.96) 100%);
+    --borde-verde: rgba(184, 255, 106, 0.30);
+    --borde-cian: rgba(85, 230, 255, 0.32);
 
-    --glow-verde: 0 0 15px rgba(25, 255, 87, 0.35), 0 0 30px rgba(16, 124, 16, 0.2);
-    --glow-cian: 0 0 16px rgba(0, 240, 255, 0.35), 0 0 32px rgba(0, 240, 255, 0.18);
-    --glow-fuerte: 0 0 22px rgba(25, 255, 87, 0.55), 0 0 42px rgba(0, 240, 255, 0.3);
+    --grad-fondo:
+        radial-gradient(ellipse at 12% 8%, rgba(167, 139, 250, 0.20), transparent 34%),
+        radial-gradient(ellipse at 88% 18%, rgba(255, 107, 157, 0.14), transparent 32%),
+        radial-gradient(ellipse at 50% 100%, rgba(85, 230, 255, 0.12), transparent 42%);
+    --grad-neon: linear-gradient(110deg, #b8ff6a 0%, #55e6ff 38%, #a78bfa 70%, #ff6b9d 100%);
+    --grad-panel: linear-gradient(145deg, rgba(26, 30, 57, 0.96), rgba(13, 17, 36, 0.98));
+    --grad-acento: linear-gradient(120deg, #7567e8, #b46ce8 48%, #f47b9f);
+    --grad-tarjeta: linear-gradient(145deg, rgba(37, 42, 76, 0.96), rgba(20, 25, 49, 0.98));
+
+    --glow-verde: 0 0 18px rgba(184, 255, 106, 0.18), 0 12px 35px rgba(0, 0, 0, 0.28);
+    --glow-cian: 0 0 20px rgba(85, 230, 255, 0.20), 0 12px 35px rgba(0, 0, 0, 0.28);
+    --glow-fuerte: 0 18px 45px rgba(0, 0, 0, 0.38), 0 0 28px rgba(167, 139, 250, 0.25);
 
     --corte-cyber: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
     --corte-mini: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
 }
 
-/* ========== Keyframes y Animaciones ========== */
+/* ======================== Animaciones ======================== */
+
 @keyframes flotarSuave {
-    0%, 100% {
-        transform: translateY(0px);
-    }
-    50% {
-        transform: translateY(-6px);
-    }
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
 }
 
 @keyframes flotarInverso {
-    0%, 100% {
-        transform: translateY(4px) rotate(-0.8deg);
-    }
-    50% {
-        transform: translateY(-4px) rotate(0.8deg);
-    }
+    0%, 100% { transform: translateY(3px) rotate(-0.6deg); }
+    50% { transform: translateY(-5px) rotate(0.6deg); }
 }
 
 @keyframes pulsoNeon {
     0%, 100% {
-        box-shadow: 0 0 12px rgba(25, 255, 87, 0.25), inset 0 0 10px rgba(0, 240, 255, 0.08);
-        border-color: var(--borde-verde);
+        box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.18), 0 18px 45px rgba(0, 0, 0, 0.25);
     }
     50% {
-        box-shadow: 0 0 24px rgba(0, 240, 255, 0.42), inset 0 0 16px rgba(25, 255, 87, 0.15);
-        border-color: var(--borde-cian);
+        box-shadow: 0 0 0 1px rgba(85, 230, 255, 0.36), 0 20px 55px rgba(83, 75, 180, 0.20);
     }
 }
 
 @keyframes flujoDegradado {
-    0% {
-        background-position: 0% 50%;
-    }
-    50% {
-        background-position: 100% 50%;
-    }
-    100% {
-        background-position: 0% 50%;
-    }
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
 }
 
 @keyframes escaneoLaser {
-    0% {
-        top: -20%;
-        opacity: 0;
-    }
-    25% {
-        opacity: 0.65;
-    }
-    75% {
-        opacity: 0.65;
-    }
-    100% {
-        top: 120%;
-        opacity: 0;
-    }
+    0% { top: -20%; opacity: 0; }
+    20%, 75% { opacity: 0.55; }
+    100% { top: 120%; opacity: 0; }
 }
 
 @keyframes deslizarEntrada {
-    from {
-        opacity: 0;
-        transform: translateY(16px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-/* ========== Base ========== */
+@keyframes brilloAurora {
+    0%, 100% { opacity: 0.35; transform: translateX(-15%); }
+    50% { opacity: 0.8; transform: translateX(15%); }
+}
+
+/* ======================== Base ======================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -109,6 +93,7 @@
 
 html {
     scroll-behavior: smooth;
+    scrollbar-color: #7567e8 #090b18;
 }
 
 body {
@@ -116,9 +101,9 @@ body {
     background-color: var(--negro-base);
     background-image:
         var(--grad-fondo),
-        linear-gradient(rgba(25, 255, 87, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
-    background-size: auto, 32px 32px, 32px 32px;
+        linear-gradient(rgba(167, 139, 250, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(85, 230, 255, 0.025) 1px, transparent 1px);
+    background-size: auto, 38px 38px, 38px 38px;
     color: var(--texto-claro);
     line-height: 1.7;
     min-height: 100vh;
@@ -129,39 +114,61 @@ body {
 
 a {
     color: var(--neon-cian);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color 0.25s ease;
 }
 
-/* ========== Navegación ========== */
+a:hover {
+    color: var(--neon-verde);
+}
+
+/* ======================== Navegación ======================== */
+
 .navbar {
-    background: rgba(4, 6, 8, 0.9);
-    backdrop-filter: blur(12px);
+    background: rgba(9, 11, 24, 0.82);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 1rem;
-    padding: 0.95rem 2.2rem;
+    padding: 1rem 2.4rem;
     position: sticky;
     top: 0;
     z-index: 150;
-    border-bottom: 1px solid var(--borde-verde);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.8), 0 1px 14px rgba(25, 255, 87, 0.15);
+    border-bottom: 1px solid rgba(167, 139, 250, 0.25);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.28);
+}
+
+.navbar::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 8%;
+    width: 84%;
+    height: 1px;
+    background: var(--grad-neon);
+    background-size: 200% 100%;
+    animation: flujoDegradado 7s ease infinite;
+    opacity: 0.75;
 }
 
 .navbar .marca {
-    font-size: 1.5rem;
+    font-size: 1.55rem;
     font-weight: 900;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.55rem;
     text-decoration: none;
     background: var(--grad-neon);
-    background-size: 200% 200%;
-    animation: flujoDegradado 5s ease infinite;
+    background-size: 220% 220%;
+    animation: flujoDegradado 7s ease infinite;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    filter: drop-shadow(0 0 10px rgba(25, 255, 87, 0.4));
+    filter: drop-shadow(0 0 12px rgba(167, 139, 250, 0.25));
 }
 
 .marca-icono {
@@ -170,138 +177,169 @@ a {
 
 .navbar nav {
     display: flex;
-    gap: 0.5rem;
+    gap: 0.55rem;
     flex-wrap: wrap;
 }
 
 .navbar nav a {
-    color: var(--texto-claro);
+    color: var(--texto-gris);
     text-decoration: none;
     font-weight: 700;
     font-size: 0.9rem;
-    padding: 0.45rem 0.95rem;
+    padding: 0.5rem 1rem;
     border: 1px solid transparent;
-    clip-path: var(--corte-mini);
-    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+    border-radius: 999px;
+    transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .navbar nav a:hover {
-    color: var(--negro-base);
-    background: var(--grad-neon);
-    background-size: 200% 200%;
-    animation: flujoDegradado 3s ease infinite;
-    box-shadow: var(--glow-fuerte);
-    transform: translateY(-3px) scale(1.04);
+    color: #fff;
+    background: linear-gradient(110deg, rgba(117, 103, 232, 0.30), rgba(244, 123, 159, 0.18));
+    border-color: rgba(167, 139, 250, 0.55);
+    box-shadow: 0 5px 22px rgba(117, 103, 232, 0.22);
+    transform: translateY(-3px);
 }
 
-/* ========== Contenedor ========== */
+/* ======================== Contenedor ======================== */
+
 .contenedor {
-    max-width: 1100px;
+    max-width: 1160px;
     width: 100%;
-    margin: 2.2rem auto;
+    margin: 2.6rem auto;
     padding: 0 1.5rem;
     flex: 1;
-    animation: deslizarEntrada 0.65s ease-out;
+    animation: deslizarEntrada 0.7s cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 
 .etiqueta {
     display: inline-block;
-    background: linear-gradient(90deg, rgba(25, 255, 87, 0.18), rgba(0, 240, 255, 0.16));
-    color: var(--neon-verde);
-    border: 1px solid var(--borde-verde);
-    font-size: 0.76rem;
+    background: linear-gradient(100deg, rgba(167, 139, 250, 0.20), rgba(85, 230, 255, 0.12));
+    color: #d7caff;
+    border: 1px solid rgba(167, 139, 250, 0.42);
+    border-radius: 999px;
+    font-size: 0.75rem;
     font-weight: 800;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    padding: 0.32rem 0.85rem;
+    padding: 0.38rem 0.95rem;
     margin-bottom: 1rem;
-    transform: skewX(-10deg);
-    box-shadow: 0 0 14px rgba(25, 255, 87, 0.22);
+    box-shadow: 0 5px 22px rgba(117, 103, 232, 0.13);
 }
 
-/* ========== Portada ========== */
+/* ======================== Portada ======================== */
+
 .portada {
-    background: linear-gradient(130deg, #05080b 0%, #0a1f13 50%, #071926 100%);
-    padding: 3rem 2.5rem;
+    background:
+        radial-gradient(ellipse at 85% 15%, rgba(255, 107, 157, 0.17), transparent 35%),
+        radial-gradient(ellipse at 15% 100%, rgba(85, 230, 255, 0.13), transparent 40%),
+        linear-gradient(125deg, #171a39 0%, #25204b 52%, #172a43 100%);
+    padding: 3.4rem 3rem;
     clip-path: var(--corte-cyber);
     margin-bottom: 2.5rem;
     position: relative;
     overflow: hidden;
-    border: 1px solid var(--borde-verde);
-    animation: pulsoNeon 6s ease-in-out infinite;
+    border: 1px solid rgba(167, 139, 250, 0.34);
+    animation: pulsoNeon 7s ease-in-out infinite;
 }
 
-/* Línea de escaneo en portada */
+.portada::before {
+    content: "";
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    right: -100px;
+    top: -180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(167, 139, 250, 0.25), transparent 68%);
+    animation: brilloAurora 8s ease-in-out infinite;
+    pointer-events: none;
+}
+
 .portada::after {
     content: "";
     position: absolute;
     left: 0;
     right: 0;
     height: 2px;
-    background: linear-gradient(90deg, transparent, var(--neon-cian), var(--neon-verde), transparent);
-    box-shadow: 0 0 14px var(--neon-cian);
-    animation: escaneoLaser 5.5s linear infinite;
+    background: linear-gradient(90deg, transparent, var(--neon-cian), var(--neon-magenta), transparent);
+    box-shadow: 0 0 16px rgba(85, 230, 255, 0.65);
+    animation: escaneoLaser 6s linear infinite;
     pointer-events: none;
 }
 
 .portada h1 {
-    font-size: 2.6rem;
+    position: relative;
+    z-index: 1;
+    font-size: clamp(2rem, 5vw, 3rem);
     line-height: 1.15;
     background: var(--grad-neon);
-    background-size: 200% 200%;
-    animation: flujoDegradado 6s ease infinite;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    margin-bottom: 0.95rem;
-}
-
-.portada p {
-    color: var(--texto-gris);
-    max-width: 720px;
-    font-size: 1.03rem;
-    border-left: 3px solid var(--neon-cian);
-    padding-left: 1rem;
-}
-
-/* ========== Panel Principal ========== */
-.pagina {
-    background: var(--grad-panel);
-    padding: 2.5rem 2.6rem;
-    clip-path: var(--corte-cyber);
-    border: 1px solid var(--borde-verde);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), var(--glow-verde);
-    margin-bottom: 2.4rem;
-    position: relative;
-}
-
-.pagina h1 {
-    font-size: 2.15rem;
-    background: var(--grad-neon);
-    background-size: 200% 200%;
-    animation: flujoDegradado 6s ease infinite;
+    background-size: 220% 220%;
+    animation: flujoDegradado 8s ease infinite;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
     margin-bottom: 1rem;
 }
 
+.portada p {
+    position: relative;
+    z-index: 1;
+    color: #c4c8e0;
+    max-width: 760px;
+    font-size: 1.04rem;
+    border-left: 3px solid var(--neon-cian);
+    padding-left: 1.1rem;
+}
+
+/* ======================== Panel Principal ======================== */
+
+.pagina {
+    background: var(--grad-panel);
+    padding: 2.7rem 2.8rem;
+    clip-path: var(--corte-cyber);
+    border: 1px solid rgba(167, 139, 250, 0.24);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.32), inset 0 1px rgba(255, 255, 255, 0.035);
+    margin-bottom: 2.5rem;
+    position: relative;
+}
+
+.pagina::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto auto 8%;
+    width: 84%;
+    height: 1px;
+    background: var(--grad-neon);
+    opacity: 0.65;
+}
+
+.pagina h1 {
+    font-size: clamp(1.8rem, 4vw, 2.35rem);
+    background: var(--grad-neon);
+    background-size: 220% 220%;
+    animation: flujoDegradado 8s ease infinite;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 1.1rem;
+}
+
 .pagina h2 {
-    font-size: 1.3rem;
-    margin: 2.1rem 0 0.85rem;
-    color: var(--texto-claro);
+    font-size: 1.35rem;
+    margin: 2.2rem 0 0.9rem;
+    color: #e6ddff;
     position: relative;
     padding-left: 1rem;
     transition: transform 0.25s ease, color 0.25s ease;
 }
 
 .pagina h2:nth-of-type(even) {
-    transform: translateX(10px);
+    transform: translateX(7px);
     color: var(--neon-cian);
 }
 
 .pagina h2:hover {
-    transform: translateX(14px);
+    transform: translateX(12px);
     color: var(--neon-verde);
 }
 
@@ -312,14 +350,15 @@ a {
     top: 0.15em;
     bottom: 0.15em;
     width: 4px;
-    background: var(--grad-neon);
-    box-shadow: 0 0 12px var(--neon-verde);
+    border-radius: 5px;
+    background: var(--grad-acento);
+    box-shadow: 0 0 13px rgba(167, 139, 250, 0.45);
 }
 
 .pagina p,
 .pagina li {
     color: var(--texto-gris);
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.8rem;
 }
 
 .pagina ul {
@@ -331,27 +370,41 @@ a {
 }
 
 .nota-cyber {
-    margin: 1.4rem 0;
-    padding: 0.95rem 1.2rem;
-    background: rgba(0, 240, 255, 0.07);
-    border-left: 3px solid var(--neon-cian);
-    border-radius: 0 8px 8px 0;
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    background: linear-gradient(110deg, rgba(85, 230, 255, 0.09), rgba(167, 139, 250, 0.12));
+    border: 1px solid rgba(85, 230, 255, 0.16);
+    border-left: 4px solid var(--neon-cian);
+    border-radius: 0 12px 12px 0;
     color: var(--texto-claro);
-    font-size: 0.94rem;
-    transform: translateX(8px);
-    animation: flotarSuave 5s ease-in-out infinite;
+    font-size: 0.95rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    animation: flotarSuave 6s ease-in-out infinite;
 }
 
-/* ========== Sección Multimedia e Imágenes Achicadas ========== */
+/* ======================== Multimedia e imágenes ======================== */
+
 .seccion-media {
-    margin: 2rem 0;
-    padding: 1.25rem;
-    background: rgba(5, 9, 13, 0.82);
-    border: 1px solid var(--borde-cian);
-    border-radius: 10px;
+    margin: 2.1rem 0;
+    padding: 1.4rem;
+    background: linear-gradient(145deg, rgba(12, 17, 37, 0.88), rgba(25, 28, 56, 0.72));
+    border: 1px solid rgba(85, 230, 255, 0.22);
+    border-radius: 16px;
     box-shadow: var(--glow-cian);
     position: relative;
     overflow: hidden;
+}
+
+.seccion-media::after {
+    content: "";
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(167, 139, 250, 0.14), transparent 70%);
+    pointer-events: none;
 }
 
 .seccion-media-titulo {
@@ -359,81 +412,78 @@ a {
     font-weight: 800;
     color: var(--neon-cian);
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 1rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.1rem;
 }
 
 .galeria-cyber {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 1.2rem;
+    gap: 1.35rem;
     align-items: start;
 }
 
 .marco-img {
-    background: var(--negro-tarjeta);
-    border: 1px solid var(--borde-verde);
-    border-radius: 8px;
-    padding: 0.55rem;
+    background: linear-gradient(145deg, #25294b, #11162d);
+    border: 1px solid rgba(167, 139, 250, 0.35);
+    border-radius: 14px;
+    padding: 0.6rem;
     max-width: 340px;
     width: 100%;
     margin: 0 auto;
     position: relative;
     overflow: hidden;
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.4s ease;
 }
 
-/* Efecto de brillo barrido sobre el marco al hacer hover */
 .marco-img::before {
     content: "";
     position: absolute;
     top: 0;
-    left: -120%;
-    width: 60%;
+    left: -130%;
+    width: 65%;
     height: 100%;
-    background: linear-gradient(120deg, transparent, rgba(0, 240, 255, 0.25), rgba(25, 255, 87, 0.25), transparent);
+    background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.22), transparent);
     transform: skewX(-22deg);
-    transition: left 0.6s ease;
+    transition: left 0.7s ease;
     z-index: 2;
     pointer-events: none;
 }
 
 .marco-img:hover::before {
-    left: 140%;
+    left: 150%;
 }
 
-/* Movimiento continuo y desniveles */
 .marco-img.desnivel-arriba {
-    animation: flotarSuave 4.8s ease-in-out infinite;
+    animation: flotarSuave 5.2s ease-in-out infinite;
 }
 
 .marco-img.desnivel-abajo {
-    animation: flotarSuave 5.6s ease-in-out infinite reverse;
-    border-color: var(--borde-cian);
+    animation: flotarSuave 6s ease-in-out infinite reverse;
+    border-color: rgba(85, 230, 255, 0.4);
 }
 
 .marco-img.inclinada {
-    animation: flotarInverso 5.2s ease-in-out infinite;
+    animation: flotarInverso 5.5s ease-in-out infinite;
 }
 
 .marco-img:hover {
     animation-play-state: paused;
-    transform: translateY(-8px) scale(1.04) rotate(0deg);
+    transform: translateY(-9px) scale(1.035) rotate(0deg);
     border-color: var(--neon-cian);
-    box-shadow: var(--glow-fuerte);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.35), 0 0 25px rgba(85, 230, 255, 0.2);
     z-index: 5;
 }
 
-/* Imágenes compactas / achicadas */
 .img-xbox-banner,
 .img-cyber-card,
 .img-neon-marco {
     width: 100%;
-    height: 132px;
+    height: 150px;
     object-fit: cover;
     display: block;
-    transition: transform 0.45s ease, filter 0.35s ease;
-    filter: contrast(1.08) saturate(1.25);
+    transition: transform 0.5s ease, filter 0.4s ease;
+    filter: contrast(1.05) saturate(1.12);
 }
 
 .img-xbox-banner {
@@ -441,47 +491,51 @@ a {
 }
 
 .img-cyber-card {
-    border-radius: 6px;
-    border: 1px solid rgba(0, 240, 255, 0.3);
+    border-radius: 9px;
+    border: 1px solid rgba(85, 230, 255, 0.25);
 }
 
 .img-neon-marco {
-    border-radius: 6px;
-    border: 1px solid rgba(25, 255, 87, 0.45);
-    box-shadow: 0 0 12px rgba(25, 255, 87, 0.2);
+    border-radius: 9px;
+    border: 1px solid rgba(184, 255, 106, 0.35);
+    box-shadow: 0 0 14px rgba(184, 255, 106, 0.12);
 }
 
 .marco-img:hover .img-xbox-banner,
 .marco-img:hover .img-cyber-card,
 .marco-img:hover .img-neon-marco {
-    transform: scale(1.08);
-    filter: contrast(1.16) saturate(1.45) brightness(1.06);
+    transform: scale(1.07);
+    filter: contrast(1.12) saturate(1.3) brightness(1.08);
 }
 
 .pie-img {
-    margin-top: 0.55rem;
-    font-size: 0.8rem;
+    margin-top: 0.65rem;
+    font-size: 0.82rem;
     color: var(--texto-gris);
-    line-height: 1.4;
+    line-height: 1.45;
 }
 
 .pie-img strong {
     color: var(--neon-verde);
 }
 
-/* ========== Tabla de Especificaciones ========== */
+/* ======================== Tabla de especificaciones ======================== */
+
 .tabla-specs {
     width: 100%;
-    border-collapse: collapse;
-    margin: 1rem 0 1.6rem;
-    background: rgba(7, 12, 17, 0.88);
-    border: 1px solid var(--borde-verde);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    margin: 1.2rem 0 1.7rem;
+    background: rgba(13, 17, 36, 0.88);
+    border: 1px solid rgba(167, 139, 250, 0.28);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
 }
 
 .tabla-specs tr {
-    border-bottom: 1px solid rgba(25, 255, 87, 0.14);
-    transition: transform 0.22s ease, background 0.22s ease;
+    border-bottom: 1px solid rgba(167, 139, 250, 0.13);
+    transition: background 0.25s ease;
 }
 
 .tabla-specs tr:last-child {
@@ -489,84 +543,96 @@ a {
 }
 
 .tabla-specs tr:hover {
-    background: linear-gradient(90deg, rgba(25, 255, 87, 0.12), rgba(0, 240, 255, 0.08));
-    transform: translateX(5px);
+    background: linear-gradient(90deg, rgba(117, 103, 232, 0.17), rgba(85, 230, 255, 0.07));
 }
 
 .tabla-specs th,
 .tabla-specs td {
     text-align: left;
-    padding: 0.8rem 1rem;
-    font-size: 0.93rem;
+    padding: 0.9rem 1rem;
+    font-size: 0.94rem;
 }
 
 .tabla-specs th {
     width: 32%;
-    background: linear-gradient(90deg, rgba(25, 255, 87, 0.15), rgba(0, 240, 255, 0.05));
-    color: var(--neon-verde);
-    font-weight: 700;
+    background: linear-gradient(110deg, rgba(117, 103, 232, 0.20), rgba(167, 139, 250, 0.08));
+    color: #d7caff;
+    font-weight: 750;
 }
 
 .tabla-specs td {
     color: var(--texto-claro);
 }
 
-/* ========== Lista de Juegos ========== */
+/* ======================== Lista de juegos ======================== */
+
 .lista-juegos {
     list-style: none;
     margin-left: 0 !important;
     display: grid;
-    gap: 0.7rem;
+    gap: 0.8rem;
 }
 
 .lista-juegos li {
-    background: linear-gradient(125deg, rgba(16, 24, 32, 0.94), rgba(9, 26, 16, 0.88));
-    border: 1px solid rgba(25, 255, 87, 0.24);
-    border-left: 4px solid var(--neon-verde);
-    border-radius: 6px;
-    padding: 0.85rem 1.1rem;
-    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    background: linear-gradient(115deg, rgba(35, 39, 75, 0.88), rgba(19, 25, 49, 0.94));
+    border: 1px solid rgba(167, 139, 250, 0.22);
+    border-left: 4px solid var(--neon-morado);
+    border-radius: 10px;
+    padding: 0.9rem 1.15rem;
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease, background 0.28s ease;
 }
 
 .lista-juegos li:nth-child(even) {
     border-left-color: var(--neon-cian);
-    transform: translateX(8px);
+    transform: translateX(7px);
 }
 
 .lista-juegos li:hover {
-    transform: translateX(14px) scale(1.01);
-    border-color: var(--neon-cian);
-    box-shadow: var(--glow-cian);
+    transform: translateX(12px);
+    border-color: rgba(85, 230, 255, 0.55);
+    background: linear-gradient(115deg, rgba(57, 53, 105, 0.9), rgba(19, 35, 57, 0.96));
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22), 0 0 18px rgba(85, 230, 255, 0.10);
 }
 
-/* ========== Tarjetas de Navegación ========== */
+/* ======================== Tarjetas de navegación ======================== */
+
 .tarjetas {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1.4rem;
-    align-items: start;
-    margin-bottom: 1.6rem;
+    gap: 1.5rem;
+    align-items: stretch;
+    margin-bottom: 1.8rem;
 }
 
 .tarjeta {
-    background: var(--grad-panel);
-    border-radius: 10px;
-    padding: 1.55rem 1.45rem;
+    background: var(--grad-tarjeta);
+    border-radius: 16px;
+    padding: 1.65rem 1.5rem;
     text-decoration: none;
-    border: 1px solid var(--borde-verde);
-    border-top: 3px solid var(--neon-verde);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    border: 1px solid rgba(167, 139, 250, 0.28);
+    border-top: 3px solid var(--neon-morado);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
     position: relative;
     overflow: hidden;
 }
 
+.tarjeta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(125deg, rgba(167, 139, 250, 0.12), transparent 48%, rgba(85, 230, 255, 0.08));
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+}
+
 .tarjeta:nth-child(odd) {
-    animation: flotarSuave 5.5s ease-in-out infinite;
+    animation: flotarSuave 6.2s ease-in-out infinite;
 }
 
 .tarjeta:nth-child(even) {
-    animation: flotarSuave 6.2s ease-in-out infinite reverse;
+    animation: flotarSuave 6.8s ease-in-out infinite reverse;
     border-top-color: var(--neon-cian);
 }
 
@@ -576,15 +642,20 @@ a {
 
 .tarjeta:hover {
     animation-play-state: paused;
-    transform: translateY(-9px) scale(1.03);
-    border-color: var(--neon-cian);
+    transform: translateY(-10px) scale(1.025);
+    border-color: rgba(85, 230, 255, 0.55);
     box-shadow: var(--glow-fuerte);
 }
 
+.tarjeta:hover::before {
+    opacity: 1;
+}
+
 .tarjeta h2 {
-    color: var(--neon-verde);
-    margin-bottom: 0.45rem;
-    font-size: 1.22rem;
+    position: relative;
+    color: #c9baff;
+    margin-bottom: 0.5rem;
+    font-size: 1.24rem;
 }
 
 .tarjeta:nth-child(even) h2 {
@@ -592,52 +663,71 @@ a {
 }
 
 .tarjeta p {
+    position: relative;
     color: var(--texto-gris);
-    font-size: 0.92rem;
+    font-size: 0.93rem;
 }
 
-/* ========== Pie ========== */
+/* ======================== Pie de página ======================== */
+
 .pie {
-    background: #030507;
+    background: linear-gradient(180deg, rgba(15, 18, 39, 0.94), #080a16);
     text-align: center;
-    padding: 1.6rem 1.2rem;
+    padding: 1.8rem 1.2rem;
     margin-top: auto;
-    border-top: 1px solid var(--borde-cian);
-    box-shadow: 0 -6px 26px rgba(0, 240, 255, 0.08);
+    border-top: 1px solid rgba(167, 139, 250, 0.28);
+    box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.18);
+    position: relative;
+}
+
+.pie::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 15%;
+    width: 70%;
+    height: 1px;
+    background: var(--grad-neon);
+    opacity: 0.65;
 }
 
 .pie-titulo {
-    font-weight: 800;
+    font-weight: 850;
     background: var(--grad-neon);
-    background-size: 200% 200%;
-    animation: flujoDegradado 5s ease infinite;
+    background-size: 220% 220%;
+    animation: flujoDegradado 7s ease infinite;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    margin-bottom: 0.3rem;
+    margin-bottom: 0.35rem;
 }
 
 .pie-sub {
-    font-size: 0.84rem;
+    font-size: 0.86rem;
     color: var(--texto-gris);
 }
 
-/* ========== Responsive ========== */
+/* ======================== Responsive ======================== */
+
 @media (max-width: 768px) {
     .navbar {
         flex-direction: column;
-        padding: 1rem;
+        padding: 1rem 1.2rem;
+    }
+
+    .navbar nav {
+        justify-content: center;
     }
 
     .pagina,
     .portada {
-        padding: 1.6rem 1.3rem;
+        padding: 1.7rem 1.35rem;
         clip-path: none;
-        border-radius: 12px;
+        border-radius: 15px;
     }
 
     .portada h1 {
-        font-size: 1.9rem;
+        font-size: 2rem;
     }
 
     .marco-img {
@@ -647,11 +737,62 @@ a {
     .img-xbox-banner,
     .img-cyber-card,
     .img-neon-marco {
-        height: 145px;
+        height: 155px;
     }
 
     .lista-juegos li:nth-child(even),
     .pagina h2:nth-of-type(even) {
         transform: none;
+    }
+
+    .tabla-specs th,
+    .tabla-specs td {
+        padding: 0.7rem;
+        font-size: 0.88rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .contenedor {
+        margin: 1.4rem auto;
+        padding: 0 0.9rem;
+    }
+
+    .navbar .marca {
+        font-size: 1.3rem;
+    }
+
+    .navbar nav {
+        gap: 0.35rem;
+    }
+
+    .navbar nav a {
+        font-size: 0.82rem;
+        padding: 0.42rem 0.75rem;
+    }
+
+    .portada,
+    .pagina {
+        padding: 1.4rem 1.1rem;
+    }
+
+    .seccion-media {
+        padding: 1rem;
+    }
+
+    .tabla-specs th {
+        width: 38%;
+    }
+}
+
+/* Respeta la preferencia del sistema para reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
